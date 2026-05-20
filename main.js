@@ -24,38 +24,44 @@ themeToggle.addEventListener('click', () => {
   applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
 });
 
-/* ── Tabla de contenidos ─────────────────────────────────────── */
+/* ── Tabla de contenidos (solo en páginas de artículo) ───────── */
 const tocList = document.getElementById('tocList');
-const headings = document.querySelectorAll('#articleBody h2, #articleBody h3');
+const articleBody = document.getElementById('articleBody');
 
-headings.forEach(h => {
-  const a = document.createElement('a');
-  a.href = `#${h.id}`;
-  a.className = `toc-link${h.tagName === 'H3' ? ' h3' : ''}`;
-  a.textContent = h.textContent;
-  const li = document.createElement('li');
-  li.appendChild(a);
-  tocList.appendChild(li);
-});
+if (tocList && articleBody) {
+  const headings = articleBody.querySelectorAll('h2, h3');
 
-const tocLinks = tocList.querySelectorAll('.toc-link');
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      tocLinks.forEach(l => l.classList.remove('active'));
-      const link = tocList.querySelector(`a[href="#${entry.target.id}"]`);
-      if (link) link.classList.add('active');
-    }
+  headings.forEach(h => {
+    const a = document.createElement('a');
+    a.href = `#${h.id}`;
+    a.className = `toc-link${h.tagName === 'H3' ? ' h3' : ''}`;
+    a.textContent = h.textContent;
+    const li = document.createElement('li');
+    li.appendChild(a);
+    tocList.appendChild(li);
   });
-}, { rootMargin: '-20% 0px -70% 0px' });
 
-headings.forEach(h => observer.observe(h));
+  const tocLinks = tocList.querySelectorAll('.toc-link');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        tocLinks.forEach(l => l.classList.remove('active'));
+        const link = tocList.querySelector(`a[href="#${entry.target.id}"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
 
-/* ── Barra de progreso ───────────────────────────────────────── */
+  headings.forEach(h => observer.observe(h));
+}
+
+/* ── Barra de progreso (solo en páginas de artículo) ─────────── */
 const progressFill = document.getElementById('progressFill');
 
-window.addEventListener('scroll', () => {
-  const scrollTop = window.scrollY;
-  const docHeight = document.body.scrollHeight - window.innerHeight;
-  progressFill.style.width = docHeight > 0 ? `${Math.min((scrollTop / docHeight) * 100, 100)}%` : '0%';
-}, { passive: true });
+if (progressFill) {
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.body.scrollHeight - window.innerHeight;
+    progressFill.style.width = docHeight > 0 ? `${Math.min((scrollTop / docHeight) * 100, 100)}%` : '0%';
+  }, { passive: true });
+}

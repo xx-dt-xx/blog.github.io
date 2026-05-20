@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi primer podcast - Mi Blog VDTT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+
+</head>
+<body>
+
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <span class="nav-logo-dot"></span>
+      Mi Blog - VDTT
+    </a>
+    <div class="nav-actions">
+      <button class="btn-icon" id="themeToggle" title="Cambiar tema" aria-label="Cambiar modo oscuro">
+        <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <div class="post-hero">
+    <div class="container">
+      <a href="../index.html" class="post-back">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Volver al inicio
+      </a>
+      <div class="post-meta">
+        <span class="tag podcast">Podcast</span>
+        <span class="post-date">19 de mayo, 2026</span>
+      </div>
+      <h1 class="post-title">Mi primer podcast</h1>
+      <div class="post-author-row">
+        <div class="avatar">VT</div>
+        <div class="post-author-info">
+          <div class="post-author-name">Veronica Tapia</div>
+          <div class="post-author-sub">19 de mayo, 2026</div>
+        </div>
+      </div>
+      <div class="post-cover-placeholder">
+        🎙️
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="post-layout">
+
+      <article class="article" id="articleBody">
+        <p>El siguiente podcast fue creado como producto integrador para la materia de Fundamentos de la Computación.</p>
+
+        <h2 id="h-de-que-trata">¿De qué trata?</h2>
+        <p>En este primer episodio hablo sobre los aprendizajes y dificultades durante cada unidad de aprendizaje de la materia de Fundamentos de la Computación, así como el futuro de la internet: la web 3.0.</p>
+        <p>Algunos de los puntos que tocamos en el episodio:</p>
+
+        <h2 id="h-escuchar">Escucha el episodio</h2>
+        <p>Puedes escuchar el podcast en el siguiente enlace. ¡Espero que lo disfrutes tanto como yo disfruté grabándolo!</p>
+
+        <div id='buzzsprout-small-player'></div><script type='text/javascript' charset='utf-8' src='https://www.buzzsprout.com/2619010.js?container_id=buzzsprout-small-player&player=small'></script>
+      </article>
+
+      <aside class="sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-title">En esta página</div>
+          <ul class="toc-list" id="tocList"></ul>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-copy">&copy; 2026 Mi Blog - VDTT. Todos los derechos reservados.</span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script src="../main.js"></script>
+</body>
+</html>
